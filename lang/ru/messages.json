@@ -1,0 +1,11 @@
+{
+  "ui.more": "--Далее--",
+  "ui.repeat": "×{n}",
+  "ui.status": "HP {hp}/{hpmax} | {hunger} | Глубина {depth} | Ход {turn}",
+  "hunger.full": "сыт",
+  "hunger.hungry": "голоден",
+  "hunger.weak": "слаб",
+  "hunger.starving": "истощён",
+  "stub.small_terminal": "Terminal too small. Need at least 24x80.",
+  "demo.intro": "Добро пожаловать в nrog!\nЭто демо-сообщение каркаса UI.\nОно намеренно длинное, чтобы проверить пейджер.\nСтрока четыре.\nСтрока пять.\nСтрока шесть.\nСтрока семь.\nСтрока восемь.\nСтрока девять.\nСтрока десять.\nНажмите любую клавишу, чтобы продолжить."
+}

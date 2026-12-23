@@ -1,0 +1,11 @@
+{
+  "ui.more": "--More--",
+  "ui.repeat": "×{n}",
+  "ui.status": "HP {hp}/{hpmax} | {hunger} | Depth {depth} | Turn {turn}",
+  "hunger.full": "fed",
+  "hunger.hungry": "hungry",
+  "hunger.weak": "weak",
+  "hunger.starving": "starving",
+  "stub.small_terminal": "Terminal too small. Need at least 24x80.",
+  "demo.intro": "Welcome to nrog!\nThis is a demo message of the UI skeleton.\nIt is intentionally long to exercise the pager.\nLine four.\nLine five.\nLine six.\nLine seven.\nLine eight.\nLine nine.\nLine ten.\nPress any key to continue."
+}

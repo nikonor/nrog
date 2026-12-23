@@ -1,0 +1,7 @@
+{
+  "wall": "#",
+  "floor": ".",
+  "pit": "^",
+  "stairs_down": ">",
+  "stairs_up": "<"
+}
