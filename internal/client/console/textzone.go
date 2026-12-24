@@ -26,7 +26,7 @@ type entry struct {
 }
 
 type TextZone struct {
-	cat        textengine.Catalog
+	pack       textengine.Pack
 	wrap       textengine.Wrapper
 	entries    []entry
 	mode       Mode
@@ -37,8 +37,8 @@ type TextZone struct {
 	logH       int
 }
 
-func NewTextZone(cat textengine.Catalog, wrap textengine.Wrapper) *TextZone {
-	return &TextZone{cat: cat, wrap: wrap, logH: defaultLogH}
+func NewTextZone(pack textengine.Pack, wrap textengine.Wrapper) *TextZone {
+	return &TextZone{pack: pack, wrap: wrap, logH: defaultLogH}
 }
 
 func (z *TextZone) Mode() Mode {
@@ -135,7 +135,7 @@ func (z *TextZone) renderPager(s Screen, lay Layout) {
 	for i, line := range z.curLines[z.curPos:end] {
 		z.drawLine(s, lay.LogY+i, line)
 	}
-	z.drawLine(s, lay.LogY+lay.LogH-1, z.cat.Get("ui.more"))
+	z.drawLine(s, lay.LogY+lay.LogH-1, z.pack.Render("ui.more", nil))
 }
 
 func (z *TextZone) renderLog(s Screen, lay Layout) {
@@ -174,8 +174,7 @@ func (z *TextZone) maxScroll() int {
 func (z *TextZone) wrapEntry(e entry) []string {
 	text := e.text
 	if e.count > 1 {
-		repeat := textengine.Interpolate(z.cat.Get("ui.repeat"), map[string]string{"n": strconv.Itoa(e.count)})
-		text += " " + repeat
+		text += " " + z.pack.Render("ui.repeat", map[string]string{"n": strconv.Itoa(e.count)})
 	}
 	return z.wrap.Wrap(text, LogicalWidth)
 }

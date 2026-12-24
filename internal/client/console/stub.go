@@ -2,6 +2,8 @@ package console
 
 import "github.com/nikonor/nrog/internal/protocol"
 
+const itemRation = "ration"
+
 func StubView() protocol.View {
 	const w, h = 80, 21
 	tiles := make([]protocol.Tile, w*h)
@@ -18,7 +20,7 @@ func StubView() protocol.View {
 	tiles[3*w+70] = protocol.Tile{Feature: "stairs_down", Visible: true, Explored: true}
 	tiles[18*w+70] = protocol.Tile{Feature: "stairs_up", Visible: true, Explored: true}
 	tiles[10*w+41] = protocol.Tile{
-		Feature: "floor", Visible: true, Explored: true, Items: []string{"ration"},
+		Feature: "floor", Visible: true, Explored: true, Items: []string{itemRation},
 	}
 	return protocol.View{
 		Width:     w,

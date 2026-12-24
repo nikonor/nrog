@@ -7,26 +7,28 @@ import (
 
 const bootstrapStub = "Terminal too small. Need at least 24x80."
 
+const demoPitDamage = 3
+
 type App struct {
 	s      Screen
-	cat    textengine.Catalog
+	pack   textengine.Pack
 	glyphs map[string]rune
 	view   protocol.View
 	zone   *TextZone
 }
 
-func NewApp(s Screen, cat textengine.Catalog, glyphs map[string]rune, view protocol.View) *App {
+func NewApp(s Screen, pack textengine.Pack, glyphs map[string]rune, view protocol.View) *App {
 	return &App{
 		s:      s,
-		cat:    cat,
+		pack:   pack,
 		glyphs: glyphs,
 		view:   view,
-		zone:   NewTextZone(cat, textengine.UniversalWrapper{}),
+		zone:   NewTextZone(pack, textengine.UniversalWrapper{}),
 	}
 }
 
 func (a *App) Run() {
-	a.zone.Push(a.cat.Get("demo.intro"))
+	a.pushDemo()
 	for {
 		w, h := a.s.Size()
 		lay := ComputeLayout(w, h)
@@ -53,9 +55,28 @@ func (a *App) Run() {
 	}
 }
 
+func (a *App) pushDemo() {
+	events := []protocol.Event{
+		{Kind: "pickup", Item: itemRation},
+		{Kind: "eat", Item: itemRation},
+		{Kind: "pit.fall", Amount: demoPitDamage},
+		{Kind: "pit.free"},
+		{Kind: "hunger.hungry"},
+		{Kind: "hunger.weak"},
+		{Kind: "hunger.starve", Amount: 2},
+		{Kind: "descend"},
+		{Kind: "ascend"},
+		{Kind: "win"},
+	}
+	for _, ev := range events {
+		a.zone.Push(EventMessage(a.pack, ev))
+	}
+	a.zone.Push(a.pack.Render("demo.intro", nil))
+}
+
 func (a *App) render(lay Layout) {
 	RenderMap(a.s, lay, a.view, a.glyphs)
-	RenderStatus(a.s, lay, a.view, a.cat)
+	RenderStatus(a.s, lay, a.view, a.pack)
 	a.zone.Render(a.s, lay)
 }
 

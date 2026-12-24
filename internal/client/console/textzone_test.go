@@ -14,7 +14,8 @@ func zoneCatalog() fakeCatalog {
 }
 
 func newZone() *console.TextZone {
-	return console.NewTextZone(zoneCatalog(), textengine.UniversalWrapper{})
+	pack := textengine.NewPack("ru", zoneCatalog(), nil, nil)
+	return console.NewTextZone(pack, textengine.UniversalWrapper{})
 }
 
 func zoneText(cells [][]console.Cell, lay console.Layout) string {

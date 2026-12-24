@@ -72,6 +72,15 @@ linters:
       - linters:
           - mnd
         path: stub.go # M0-заглушка: координаты и HP — данные фикстуры, не магические числа
+      - linters:
+          - goconst
+          - gochecknoglobals
+        path: _test\.go # тестовые фикстуры (таблицы, golden) естественно повторяют строки; flag-глобалы идиоматичны
+      - linters:
+          - gochecknoglobals
+          - gochecknoinits
+          - mnd
+        path: internal/langpacks # реестр процессоров: глобальный registry, init-регистрация (Л-4), числовые константы грамматики
     paths:
       - third_party$
       - builtin$

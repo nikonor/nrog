@@ -1,0 +1,14 @@
+{
+  "ration": {
+    "name": "ration",
+    "gender": "n",
+    "animate": false,
+    "cases": { "nom": "ration", "acc": "ration", "gen": "ration" }
+  },
+  "amulet": {
+    "name": "amulet",
+    "gender": "n",
+    "animate": false,
+    "cases": { "nom": "amulet", "acc": "amulet", "gen": "amulet" }
+  }
+}

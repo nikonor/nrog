@@ -80,7 +80,7 @@ func TestInterpolate(t *testing.T) {
 	if got != "HP 16/16" {
 		t.Fatalf("Interpolate = %q, want HP 16/16", got)
 	}
-	if got := textengine.Interpolate("{x}", map[string]string{}); got != "{x}" {
+	if got := textengine.Interpolate(unknownToken, map[string]string{}); got != unknownToken {
 		t.Fatalf("unknown token = %q, want {x}", got)
 	}
 }

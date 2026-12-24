@@ -79,7 +79,7 @@ golangci-lint run
 - Pipeline: interpolation → grammatical markers (case, number, conjugation) → capitalization. Interfaces: `Catalog` / `Transformer` / `Pack` / `Wrapper`.
 - Entity grammar lives in the pack (`nouns.json`: name, gender, animacy, explicit case forms). A morphological generator is roadmap. **Scripted processors are excluded.**
 - New language = JSON catalog (+ optional Go processor package registered in one line). Pseudo-language `xx` and golden tests per pack.
-- In M0 only a minimal Catalog exists (JSON load + fallback + plain `{name}` interpolation); the full transformer pipeline lands in M1.
+- The full transformer pipeline (interpolation → grammatical markers → capitalization) lives in `internal/textengine` (`Pack.Render`); language processors are in `internal/langpacks` (ru/en/xx), registered via `init` and activated by blank import. Entity grammar is in `lang/<lang>/nouns.json`, messages in `messages.json`. The pseudo-language `xx` wraps every rendered line in «…» to expose hardcoded literals. Golden tests per pack: `internal/textengine/testdata/golden_*.json` (regenerate with `go test ./internal/textengine/ -run TestGolden -update`). Status stages use `stage.*` keys; event messages use `hunger.*`/`pit.*`/… keys (distinct namespaces).
 
 ## Testing strategy
 
@@ -113,7 +113,7 @@ golangci-lint run
 | M3 | Survival: hunger, food, inventory, pits, regen, death/win | Full scripted playthrough; messages correct in ru and en |
 | M4 | Saves, `docs/protocol.md` finalization, CI, polish, v0.1 | Mid-game save → identical continuation |
 
-**Current status:** M0 complete (UI skeleton + protocol contract). Wrap/pager/history tests green, fuzz clean, lint 0 issues, `internal/protocol` + `docs/protocol.md` v1 in place, tcell and headless both render `protocol.View`. Next: M1 (textengine transformer pipeline, packs ru/en/xx, golden tests). Execute the next `planNNN.md` task by task (TDD: failing test → implement → green). Update this section as stages complete.
+**Current status:** M1 complete (textengine pipeline, packs ru/en/xx, golden tests, event→key→Pack→pager chain). Language switch via `--lang ru|en|xx`; zero user literals in UI (xx demo test green); golden ru/en/xx green; fuzz clean; lint 0 issues; textengine coverage ≥80%. Next: M2 (server: generation, FOV, movement, stairs; console + headless clients against one server, seed replay). Execute the next `planNNN.md` task by task (TDD: failing test → implement → green). Update this section as stages complete.
 
 ## Roadmap — consciously deferred (do NOT implement early)
 

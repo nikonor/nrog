@@ -48,15 +48,15 @@ func RenderMap(s Screen, lay Layout, v protocol.View, glyphs map[string]rune) {
 	}
 }
 
-func RenderStatus(s Screen, lay Layout, v protocol.View, cat textengine.Catalog) {
+func RenderStatus(s Screen, lay Layout, v protocol.View, pack textengine.Pack) {
 	params := map[string]string{
 		"hp":     strconv.Itoa(v.HP),
 		"hpmax":  strconv.Itoa(v.HPMax),
 		"depth":  strconv.Itoa(v.Depth),
 		"turn":   strconv.Itoa(v.Turn),
-		"hunger": cat.Get("hunger." + v.Hunger),
+		"hunger": pack.Get("stage." + v.Hunger),
 	}
-	line := textengine.Interpolate(cat.Get("ui.status"), params)
+	line := pack.Render("ui.status", params)
 	col := 0
 	for _, r := range line {
 		if col >= LogicalWidth {

@@ -1,0 +1,39 @@
+[
+  {
+    "key": "pit.fall",
+    "params": {
+      "damage": "1"
+    },
+    "expected": "You fall into a pit: 1 damage."
+  },
+  {
+    "key": "pit.fall",
+    "params": {
+      "damage": "2"
+    },
+    "expected": "You fall into a pit: 2 damage."
+  },
+  {
+    "key": "eat",
+    "params": {
+      "item": "ration"
+    },
+    "expected": "You eat the ration."
+  },
+  {
+    "key": "ui.status",
+    "params": {
+      "depth": "1",
+      "hp": "16",
+      "hpmax": "16",
+      "hunger": "fed",
+      "turn": "0"
+    },
+    "expected": "HP 16/16 | fed | Depth 1 | Turn 0"
+  },
+  {
+    "key": "no.such.key",
+    "params": {},
+    "expected": "no.such.key"
+  }
+]

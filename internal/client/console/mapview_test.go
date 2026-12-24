@@ -6,6 +6,7 @@ import (
 
 	"github.com/nikonor/nrog/internal/client/console"
 	"github.com/nikonor/nrog/internal/protocol"
+	"github.com/nikonor/nrog/internal/textengine"
 )
 
 type fakeCatalog map[string]string
@@ -87,11 +88,12 @@ func TestRenderMapScroll(t *testing.T) {
 func TestRenderStatus(t *testing.T) {
 	t.Parallel()
 	cat := fakeCatalog{
-		"ui.status":   "HP {hp}/{hpmax} | {hunger} | D{depth} T{turn}",
-		"hunger.full": hungerFull,
+		"ui.status":  "HP {hp}/{hpmax} | {hunger} | D{depth} T{turn}",
+		"stage.full": hungerFull,
 	}
 	s := console.NewHeadlessScreen(80, 24, nil)
-	console.RenderStatus(s, console.ComputeLayout(80, 24), console.StubView(), cat)
+	pack := textengine.NewPack("ru", cat, nil, nil)
+	console.RenderStatus(s, console.ComputeLayout(80, 24), console.StubView(), pack)
 	line := rowString(s.Cells(), 15)
 	for _, want := range []string{"16/16", hungerFull, "D1", "T0"} {
 		if !strings.Contains(line, want) {

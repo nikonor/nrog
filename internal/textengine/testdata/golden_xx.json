@@ -1,0 +1,26 @@
+[
+  {
+    "key": "ui.more",
+    "params": {},
+    "expected": "«--More--»"
+  },
+  {
+    "key": "eat",
+    "params": {
+      "item": "ration"
+    },
+    "expected": "«You eat the ration.»"
+  },
+  {
+    "key": "pit.fall",
+    "params": {
+      "damage": "5"
+    },
+    "expected": "«You fall into a pit: 5 damage.»"
+  },
+  {
+    "key": "no.such.key",
+    "params": {},
+    "expected": "«no.such.key»"
+  }
+]
